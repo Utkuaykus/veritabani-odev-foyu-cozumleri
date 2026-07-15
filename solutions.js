@@ -2261,5 +2261,63 @@ StaffBranch(staffNo, branchNo, hoursWorked)
 </ol>`
       }
     ]
+  },
+
+  // ========== BÖLÜM 11: DATABASE ENVIRONMENT ==========
+  {
+    id: "db_environment",
+    title: "Database Environment",
+    icon: "🌍",
+    questions: [
+      {
+        id: "q12_1",
+        question: "Görünüm neden veritabanı yönetim sistemlerinin önemli bir yönüdür, açıklayınız?",
+        answer: "Görünümler, veritabanı kullanıcıları için özelleştirilmiş ve güvenli veri erişimi sağlar. Temel tabloların karmaşıklığını gizler ve kullanıcılara yalnızca görmeleri gereken verileri sunar. Güvenliği artırır, çünkü doğrudan tablolara erişimi engellerken, karmaşık sorguların sonuçlarına basit bir tablo gibi erişilmesine olanak tanır."
+      },
+      {
+        id: "q12_2",
+        question: "Geleneksel veritabanı yönetim sistemleri için iki katmanlı istemci-sunucu mimarisini üç katmanlı istemci-sunucu mimarisiyle karşılaştırınız.",
+        answer: "<b>İki Katmanlı (2-Tier):</b> İstemci uygulaması doğrudan veritabanı sunucusuna bağlanır. İş mantığı ya istemcide ya da veritabanında (saklı yordamlar olarak) yer alır. Bakımı zordur, ölçeklenebilirliği sınırlıdır.<br><b>Üç Katmanlı (3-Tier):</b> İstemci, iş mantığını barındıran bir uygulama sunucusuna bağlanır ve uygulama sunucusu veritabanı sunucusuna bağlanır. Daha güvenlidir, ölçeklenebilirliği yüksektir, istemci ince (thin) kalır."
+      },
+      {
+        id: "q12_3",
+        question: "Veri ambarı nedir?",
+        answer: "Veri ambarı (Data Warehouse), bir kurumun farklı kaynaklardan gelen verilerini analiz ve raporlama amacıyla tek bir merkezi konumda bütünleşik bir şekilde depoladığı, karar destek sistemleri (DSS) için optimize edilmiş büyük veritabanı sistemidir."
+      },
+      {
+        id: "q12_4",
+        question: "Hizmet odaklı mimari (SOA) nedir?",
+        answer: "Hizmet odaklı mimari (Service-Oriented Architecture), yazılım bileşenlerinin ağ üzerinden iletişim protokolleri aracılığıyla diğer bileşenlere hizmet sunduğu bir yazılım tasarım modelidir. Farklı platformlar ve diller arasında birlikte çalışabilirliği (interoperability) sağlar."
+      },
+      {
+        id: "q12_5",
+        question: "Bulut bilişim nedir?",
+        answer: "Bulut bilişim, sunucular, depolama, veritabanları, ağ, yazılım, analiz ve zeka gibi bilgi işlem hizmetlerinin internet (bulut) üzerinden, genellikle kullandıkça öde modeliyle sunulmasıdır."
+      }
+    ]
+  },
+
+  // ========== BÖLÜM 12: TRANSACTION MANAGEMENT ==========
+  {
+    id: "transaction_mgmt",
+    title: "Transaction Management",
+    icon: "🔄",
+    questions: [
+      {
+        id: "q13_1",
+        question: "Veri tutarsızlığının ve veri kaybının neden olabileceğini tartışın. Eşzamanlı işlemleri yönetmek neden gereklidir?",
+        answer: "Veri tutarsızlığı ve veri kaybı, çok kullanıcılı ortamlarda birden fazla kullanıcının aynı anda aynı verilere erişip değiştirmeye çalışması sonucunda oluşur. Eşzamanlı işlemleri yönetmek (Concurrency Control), bu işlemlerin birbirine müdahale etmesini önlemek, veri bütünlüğünü korumak ve veritabanının her zaman tutarlı bir durumda kalmasını sağlamak için gereklidir."
+      },
+      {
+        id: "q13_2",
+        question: "İşlemlerin tutarlılığı ve güvenilirliği, işlemlerin 'ACIDity' özelliklerinden kaynaklanmaktadır. Bu özelliklerin her birini tartışın.",
+        answer: "<ul><li><b>Atomicity (Bölünemezlik):</b> Bir işlemin tüm adımları ya tamamen gerçekleşir ya da hiçbiri gerçekleşmez. (Örn: Para transferinde paranın bir hesaptan çekilip diğerine aktarılması tek bir işlem olarak ele alınır)</li><li><b>Consistency (Tutarlılık):</b> İşlem öncesi tutarlı olan veritabanı, işlem tamamlandıktan sonra da tutarlı kalır.</li><li><b>Isolation (İzolasyon):</b> Aynı anda çalışan işlemler birbirlerinin ara durumlarını göremez. Her işlem veritabanında tek başına çalışıyormuş gibi davranır.</li><li><b>Durability (Kalıcılık):</b> Başarılı olan bir işlemin sonuçları veritabanında kalıcı hale gelir ve sistem çökse bile kaybolmaz.</li></ul>"
+      },
+      {
+        id: "q13_3",
+        question: "Veritabanına eşzamanlı erişime izin verildiğinde ortaya çıkabilecek sorun türlerini örneklerle açıklayın.",
+        answer: "<ul><li><b>Kayıp Güncelleme (Lost Update):</b> İki işlemin aynı veriyi aynı anda okuyup güncellemesi sonucu ilk işlemin güncellemesinin kaybolması.</li><li><b>Onaylanmamış Veri Okuma (Uncommitted Dependency / Dirty Read):</b> Bir işlemin, henüz tamamlanmamış (commit edilmemiş) başka bir işlemin değiştirdiği veriyi okuması.</li><li><b>Tutarsız Analiz (Inconsistent Analysis):</b> Bir işlemin okuduğu verilerin, analiz sırasında başka bir işlem tarafından güncellenmesi sonucu hesaplamaların yanlış çıkması (örn: özet toplam hataları).</li></ul>"
+      }
+    ]
   }
 ];
