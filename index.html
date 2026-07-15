@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Veritabanı Yönetim Sistemleri dersi ödev föyü çözümleri. SQL, ilişkisel cebir, ER modelleme, normalleştirme ve daha fazlası.">
+    <title>Veritabanı Yönetim Sistemleri - Ödev Çözümleri</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="logo" id="logo">
+                <span class="logo-icon">🗄️</span>
+                <div class="logo-text">
+                    <h1>VTYS</h1>
+                    <span class="logo-subtitle">Veritabanı Yönetim Sistemleri</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="search-wrapper" id="searchWrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Soru veya konu ara..." autocomplete="off">
+                    <kbd class="search-kbd">Ctrl+K</kbd>
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="Tema Değiştir" aria-label="Tema değiştir">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Bölümler</div>
+                <ul class="nav-list" id="navList">
+                    <!-- Dynamically populated -->
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="stats" id="sidebarStats">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <main class="content" id="content">
+            <!-- Hero Section (shown on initial load) -->
+            <section class="hero" id="heroSection">
+                <div class="hero-badge">📚 Ödev Föyü Çözümleri</div>
+                <h2 class="hero-title">Veritabanı Yönetim Sistemleri</h2>
+                <p class="hero-description">Tüm bölümlerin soru ve cevaplarına sol menüden erişebilirsiniz. Arama kutusunu kullanarak belirli konuları hızlıca bulabilirsiniz.</p>
+                <div class="hero-stats" id="heroStats">
+                    <!-- Dynamically populated -->
+                </div>
+                <div class="hero-sections" id="heroSections">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Questions Section (shown when a section is selected) -->
+            <section class="questions-section" id="questionsSection" style="display:none;">
+                <div class="section-header" id="sectionHeader">
+                    <button class="back-btn" id="backBtn" aria-label="Geri">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"></path></svg>
+                    </button>
+                    <div>
+                        <span class="section-icon" id="sectionIcon"></span>
+                        <h2 class="section-title" id="sectionTitle"></h2>
+                        <span class="section-count" id="sectionCount"></span>
+                    </div>
+                    <div class="section-actions">
+                        <button class="expand-all-btn" id="expandAllBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"></path></svg>
+                            Tümünü Aç
+                        </button>
+                    </div>
+                </div>
+                <div class="questions-list" id="questionsList">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Search Results -->
+            <section class="search-results" id="searchResults" style="display:none;">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">🔍 Arama Sonuçları</h2>
+                        <span class="section-count" id="searchCount"></span>
+                    </div>
+                </div>
+                <div class="questions-list" id="searchResultsList">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Yukarı çık">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"></path></svg>
+    </button>
+
+    <script src="solutions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
