@@ -35,96 +35,57 @@ const solutions = [
       {
         id: "q1_3",
         question: "Veritabanı yönetim sistemlerinin veritabanı yaklaşımındaki rolünü açıklayınız. Neden veritabanı yönetim sistemi bilgisine sahip olmak veritabanı yöneticileri için önemlidir açıklayınız.",
-        answer: `<p><strong>VTYS'nin Rolü:</strong> VTYS, veritabanı yaklaşımında merkezi bir rol oynar. Kullanıcılar ve uygulama programları ile fiziksel veritabanı arasında bir arayüz görevi görür. VTYS'nin temel rolleri şunlardır:</p>
-<ul>
-<li><strong>Veri Tanımlama:</strong> Veritabanının yapısını, veri tiplerini ve kısıtlamaları tanımlama (DDL)</li>
-<li><strong>Veri İşleme:</strong> Veri ekleme, silme, güncelleme ve sorgulama işlemlerini yönetme (DML)</li>
-<li><strong>Eşzamanlılık Kontrolü:</strong> Birden fazla kullanıcının aynı anda veritabanına erişimini yönetme</li>
-<li><strong>Veri Kurtarma:</strong> Sistem arızalarında veri kaybını önleme ve geri yükleme</li>
-<li><strong>Güvenlik Yönetimi:</strong> Kullanıcı erişim haklarını kontrol etme</li>
-</ul>
-<p><strong>Veritabanı Yöneticileri (DBA) İçin Önemi:</strong> DBA'lar veritabanının performansını optimize etmek, güvenliği sağlamak, yedekleme stratejileri geliştirmek ve sorunları çözmek zorundadır. VTYS'nin iç çalışma mekanizmalarını bilmek, bu görevleri etkili bir şekilde yerine getirmenin ön koşuludur. Ayrıca DBA'lar veritabanı tasarımı, kullanıcı yönetimi ve kapasite planlaması konularında kritik kararlar alırlar.</p>`
+        answer: `<p><strong>VTYS'nin Rolü:</strong> VTYS, kullanıcılar ile fiziksel veritabanı arasında arayüz görevi görür. Temel rolleri: veri tanımlama (DDL), veri işleme (DML), eşzamanlılık kontrolü, veri kurtarma ve güvenlik yönetimidir.</p>
+<p><strong>DBA İçin Önemi:</strong> Performans optimizasyonu, yedekleme, güvenlik uygulamaları ve kullanıcı yönetimi gibi tüm görevler VTYS üzerinden yapılır. VTYS'nin iç çalışma mekanizmalarını bilmek bu görevlerin ön koşuludur.</p>`
       },
       {
         id: "q1_4",
         question: "Veritabanı yaklaşımının temel özelliklerini tanımlayın ve dosya tabanlı yaklaşımla karşılaştırın.",
-        answer: `<p><strong>Veritabanı Yaklaşımının Temel Özellikleri:</strong></p>
-<table>
-<thead><tr><th>Özellik</th><th>Dosya Tabanlı Yaklaşım</th><th>Veritabanı Yaklaşımı</th></tr></thead>
-<tbody>
-<tr><td>Veri Tekrarı</td><td>Yüksek düzeyde veri tekrarı</td><td>Minimum veri tekrarı (normalleştirme ile)</td></tr>
-<tr><td>Veri Tutarsızlığı</td><td>Tekrarlı veriler tutarsızlığa yol açar</td><td>Merkezi kontrol ile tutarlılık sağlanır</td></tr>
-<tr><td>Veri Bağımsızlığı</td><td>Program-veri bağımlılığı var</td><td>Fiziksel ve mantıksal veri bağımsızlığı</td></tr>
-<tr><td>Veri Paylaşımı</td><td>Her uygulama kendi dosyalarını kullanır</td><td>Veriler tüm uygulamalar tarafından paylaşılır</td></tr>
-<tr><td>Bütünlük</td><td>Zor uygulanır</td><td>Bütünlük kısıtlamaları VTYS tarafından zorunlu kılınır</td></tr>
-<tr><td>Güvenlik</td><td>Sınırlı</td><td>Kapsamlı erişim kontrol mekanizmaları</td></tr>
-<tr><td>Eşzamanlılık</td><td>Sınırlı veya yok</td><td>Çoklu kullanıcı eşzamanlı erişim desteği</td></tr>
-<tr><td>Yedekleme/Kurtarma</td><td>Uygulama sorumluluğunda</td><td>VTYS tarafından otomatik yönetilir</td></tr>
-</tbody>
-</table>`
+        answer: `<p><strong>Veritabanı Yaklaşımı:</strong> Minimum veri tekrarı, merkezi kontrol ile tutarlılık, fiziksel/mantıksal veri bağımsızlığı, veri paylaşımı, VTYS tarafından zorunlu kılınan bütünlük kısıtlamaları, kapsamlı güvenlik, eşzamanlı erişim, otomatik yedekleme/kurtarma.</p>
+<p><strong>Dosya Tabanlı Yaklaşım:</strong> Yüksek veri tekrarı, program-veri bağımlılığı, tutarsızlık riski, sınırlı güvenlik ve paylaşım, eşzamanlılık desteği yok, yedekleme uygulama sorumluluğunda.</p>`
       },
       {
         id: "q1_5",
         question: "Veritabanı yönetim sistemi ortamının beş bileşenini tanımlayın ve birbirleriyle nasıl ilişkili olduklarını açıklayın.",
         answer: `<ol>
-<li><strong>Donanım (Hardware):</strong> Veritabanı sisteminin çalıştığı fiziksel bilgisayar donanımı. Sunucular, depolama cihazları, ağ bileşenleri dahildir. Diğer tüm bileşenler donanım üzerinde çalışır.</li>
-<li><strong>Yazılım (Software):</strong> VTYS yazılımı, işletim sistemi, ağ yazılımı ve uygulama programları. VTYS yazılımı, donanım ile kullanıcılar arasında bir katman olarak çalışır.</li>
-<li><strong>Veri (Data):</strong> Veritabanında saklanan bilgiler ve meta-veriler (sistem kataloğu). Veri, VTYS'nin yönettiği en değerli varlıktır.</li>
-<li><strong>Prosedürler (Procedures):</strong> Veritabanı sisteminin kullanımını ve yönetimini düzenleyen talimatlar ve kurallar. Kullanıcıların ve yöneticilerin izleyeceği standart işlem prosedürleri.</li>
-<li><strong>İnsan (People):</strong> Veritabanı yöneticileri, veritabanı tasarımcıları, uygulama geliştiricileri ve son kullanıcılar. Bu roller birbirleriyle etkileşim halindedir.</li>
+<li><strong>Donanım:</strong> Sunucular, depolama cihazları, ağ bileşenleri.</li>
+<li><strong>Yazılım:</strong> VTYS, işletim sistemi, uygulama programları.</li>
+<li><strong>Veri:</strong> Veritabanındaki bilgiler ve meta-veriler (sistem kataloğu).</li>
+<li><strong>Prosedürler:</strong> Sistemin kullanım ve yönetim talimatları.</li>
+<li><strong>İnsan:</strong> DBA, tasarımcılar, geliştiriciler, son kullanıcılar.</li>
 </ol>
-<p><strong>İlişkileri:</strong> İnsanlar, prosedürleri takip ederek yazılım aracılığıyla donanım üzerinde saklanan verilere erişir ve yönetir. Bu beş bileşen bir ekosistem oluşturarak birlikte çalışır.</p>`
+<p><strong>İlişkileri:</strong> İnsanlar prosedürleri takip ederek yazılım aracılığıyla donanım üzerindeki verilere erişir.</p>`
       },
       {
         id: "q1_6",
         question: "Veritabanı ortamında aşağıdaki personelin rollerini açıklayın: Veri yöneticisi, Veritabanı yöneticisi, Mantıksal veritabanı tasarımcısı, Fiziksel veritabanı tasarımcısı, Uygulama geliştiricisi, Son kullanıcılar",
         answer: `<ul>
-<li><strong>Veri Yöneticisi (Data Administrator - DA):</strong> Kuruluşun veri kaynaklarının genel yönetiminden sorumludur. Veri politikalarını, standartlarını ve prosedürlerini belirler. Stratejik kararlar alır, veri güvenliği politikalarını oluşturur ve veri yönetişimini sağlar.</li>
-<li><strong>Veritabanı Yöneticisi (Database Administrator - DBA):</strong> Veritabanının fiziksel gerçekleştirilmesinden sorumludur. Performans optimizasyonu, yedekleme ve kurtarma, güvenlik uygulamaları, kullanıcı erişim yönetimi ve veritabanının günlük bakımını yapar.</li>
-<li><strong>Mantıksal Veritabanı Tasarımcısı (Logical Database Designer):</strong> İş gereksinimlerini analiz ederek kavramsal ve mantıksal veritabanı modelini oluşturur. Varlıkları, ilişkileri, kısıtlamaları ve iş kurallarını tanımlar. ER diyagramları ve normalleştirme süreçlerini yürütür.</li>
-<li><strong>Fiziksel Veritabanı Tasarımcısı (Physical Database Designer):</strong> Mantıksal tasarımı fiziksel veritabanı yapısına dönüştürür. Dosya organizasyonu, indeksleme stratejileri, depolama yapıları ve erişim yöntemlerini belirler. Performans optimizasyonuna odaklanır.</li>
-<li><strong>Uygulama Geliştiricisi (Application Developer):</strong> Son kullanıcıların ihtiyaçlarına göre veritabanıyla etkileşim kuran uygulama programlarını tasarlar ve geliştirir. SQL sorguları yazar, kullanıcı arayüzleri oluşturur.</li>
-<li><strong>Son Kullanıcılar (End Users):</strong> Veritabanı sisteminin nihai kullanıcılarıdır. Naif kullanıcılar (hazır formlar kullanan), sofistike kullanıcılar (SQL bilen) ve uzman kullanıcılar (kendi programlarını yazan) olarak sınıflandırılırlar.</li>
+<li><strong>DA (Veri Yöneticisi):</strong> Veri politikalarını ve standartlarını belirler, stratejik kararlar alır.</li>
+<li><strong>DBA (Veritabanı Yöneticisi):</strong> Fiziksel veritabanı yönetimi: performans, güvenlik, yedekleme, kullanıcı erişim yönetimi.</li>
+<li><strong>Mantıksal Tasarımcı:</strong> İş gereksinimlerinden kavramsal/mantıksal model oluşturur (ER diyagramları, normalleştirme).</li>
+<li><strong>Fiziksel Tasarımcı:</strong> Mantıksal tasarımı fiziksel yapıya dönüştürür (dosya organizasyonu, indeksleme).</li>
+<li><strong>Uygulama Geliştirici:</strong> Kullanıcı arayüzleri ve SQL sorguları yazarak veritabanı uygulamaları geliştirir.</li>
+<li><strong>Son Kullanıcılar:</strong> Uygulamalar aracılığıyla veritabanına erişen kişiler (naif, sofistike, uzman).</li>
 </ul>`
       },
       {
         id: "q1_7",
         question: "Veritabanı yönetim sistemlerinin üç neslini açıklayınız.",
         answer: `<ol>
-<li><strong>Birinci Nesil - Hiyerarşik ve Ağ Modelleri (1960'lar-1970'ler):</strong>
-<ul>
-<li>Hiyerarşik model (IBM IMS) ağaç yapısında veriyi organize eder, üst-alt ilişkileri kullanır</li>
-<li>Ağ modeli (CODASYL) daha esnek bir yapı sunar, çoka-çok ilişkilerini destekler</li>
-<li>Navigasyonel erişim kullanılır, karmaşık programlama gerektirir</li>
-</ul></li>
-<li><strong>İkinci Nesil - İlişkisel Model (1970'ler-1990'lar):</strong>
-<ul>
-<li>E.F. Codd tarafından 1970'te önerilmiştir</li>
-<li>Veriler tablolar (ilişkiler) halinde organize edilir</li>
-<li>SQL sorgu dili ile bildirimsel erişim sağlanır</li>
-<li>Matematiksel temellere dayanır (ilişkisel cebir ve hesap)</li>
-<li>Örnekler: Oracle, MySQL, PostgreSQL, SQL Server</li>
-</ul></li>
-<li><strong>Üçüncü Nesil - Nesne-Yönelimli ve NoSQL (1990'lar-günümüz):</strong>
-<ul>
-<li>Nesne-ilişkisel ve nesne-yönelimli veritabanları karmaşık veri tiplerini destekler</li>
-<li>NoSQL veritabanları büyük veri ve ölçeklenebilirlik için tasarlanmıştır</li>
-<li>Belge tabanlı (MongoDB), anahtar-değer (Redis), sütun tabanlı (Cassandra), graf (Neo4j) modelleri</li>
-<li>NewSQL sistemleri ilişkisel özellikleri NoSQL ölçeklenebilirliğiyle birleştirir</li>
-</ul></li>
+<li><strong>Birinci Nesil (1960-70'ler):</strong> Hiyerarşik (ağaç yapısı, IBM IMS) ve Ağ (graf yapısı, CODASYL) modelleri. Navigasyonel erişim, karmaşık programlama gerektirir.</li>
+<li><strong>İkinci Nesil (1970-90'lar):</strong> İlişkisel model (E.F. Codd, 1970). Veriler tablolarda saklanır, SQL ile bildirimsel erişim. Örnekler: Oracle, MySQL, PostgreSQL.</li>
+<li><strong>Üçüncü Nesil (1990-günümüz):</strong> Nesne-yönelimli ve NoSQL veritabanları. Büyük veri ve ölçeklenebilirlik için. Örnekler: MongoDB, Redis, Cassandra, Neo4j.</li>
 </ol>`
       },
       {
         id: "q1_8",
         question: "Görünüm neden veritabanı yönetim sistemlerinin önemli bir yönüdür, açıklayınız?",
-        answer: `<p>Görünümler (Views) aşağıdaki nedenlerle VTYS'nin önemli bir yönüdür:</p>
+        answer: `<p>Görünümler önemlidir çünkü:</p>
 <ul>
-<li><strong>Güvenlik:</strong> Kullanıcılara yalnızca görmeleri gereken verileri göstererek hassas bilgileri gizler. Örneğin bir çalışan görünümü maaş bilgilerini hariç tutabilir.</li>
-<li><strong>Karmaşıklık Gizleme:</strong> Karmaşık birleştirme (JOIN) sorgularını basit bir tablo gibi sunar, kullanıcı deneyimini iyileştirir.</li>
-<li><strong>Veri Bağımsızlığı:</strong> Temel tablolardaki değişiklikler görünümler aracılığıyla uygulamalardan gizlenebilir, mantıksal veri bağımsızlığı sağlar.</li>
+<li><strong>Güvenlik:</strong> Hassas verileri gizleyerek kısıtlı erişim sağlar.</li>
+<li><strong>Karmaşıklık Gizleme:</strong> Karmaşık JOIN sorgularını basit tablo gibi sunar.</li>
+<li><strong>Veri Bağımsızlığı:</strong> Temel tablolardaki değişiklikler görünümler aracılığıyla uygulamalardan gizlenebilir.</li>
 <li><strong>Özelleştirme:</strong> Farklı kullanıcı gruplarına aynı veritabanının farklı perspektiflerini sunar.</li>
-<li><strong>Bütünlük:</strong> WITH CHECK OPTION ile görünüm üzerinden yapılan güncellemelerin belirli kısıtlamalara uymasını zorunlu kılar.</li>
-<li><strong>Basitleştirme:</strong> Sık kullanılan karmaşık sorguları görünüm olarak tanımlayarak tekrar tekrar yazma ihtiyacını ortadan kaldırır.</li>
 </ul>`
       },
       {
@@ -132,26 +93,22 @@ const solutions = [
         question: "Web ortamında veritabanı sistemlerini araştırın. Hangi veritabanı yönetim sistemlerinin özellikleri en kullanışlıdır, neden?",
         answer: `<p><strong>Web Ortamında Popüler VTYS'ler:</strong></p>
 <ul>
-<li><strong>MySQL / MariaDB:</strong> Açık kaynaklı, hızlı, güvenilir. PHP ile mükemmel entegrasyon. WordPress, Facebook gibi büyük projeler kullanır. Web geliştirmede en yaygın tercih.</li>
-<li><strong>PostgreSQL:</strong> Gelişmiş özellikler (JSON desteği, tam metin arama, coğrafi veri). ACID uyumlu, yüksek güvenilirlik. Karmaşık sorgular ve büyük veri setleri için ideal.</li>
-<li><strong>MongoDB (NoSQL):</strong> Belge tabanlı, esnek şema. Hızlı geliştirme, yatay ölçeklenme. Modern web uygulamaları ve mikro servisler için uygun.</li>
-<li><strong>Oracle Database:</strong> Kurumsal seviye güvenlik ve performans. Büyük ölçekli iş uygulamaları için tercih edilir.</li>
-<li><strong>Microsoft SQL Server:</strong> .NET ekosistemiyle entegrasyon. BI araçları ve raporlama yetenekleri güçlü.</li>
+<li><strong>MySQL:</strong> Açık kaynak, hızlı, PHP uyumu. Web geliştirmede en yaygın tercih.</li>
+<li><strong>PostgreSQL:</strong> JSON desteği, tam metin arama, yüksek güvenilirlik. Karmaşık sorgular için ideal.</li>
+<li><strong>MongoDB:</strong> Belge tabanlı, esnek şema, yatay ölçeklenme. Modern web uygulamaları için.</li>
 </ul>
-<p><strong>Avantajlar:</strong> Veri tutarlılığı, eşzamanlı erişim, güvenlik, yedekleme, ölçeklenebilirlik.</p>
-<p><strong>Dezavantajlar:</strong> Maliyet (lisans), karmaşıklık, performans overhead, bakım gereksinimi, uzman personel ihtiyacı.</p>`
+<p><strong>Avantajları:</strong> Veri tutarlılığı, eşzamanlı erişim, güvenlik, ölçeklenebilirlik. <strong>Dezavantajları:</strong> Maliyet, karmaşıklık, uzman personel ihtiyacı.</p>`
       },
       {
         id: "q1_10",
         question: "Bir uygulamanın veritabanı yaklaşımı ile uygulanmasıyla ilişkili maliyetleri açıklayınız.",
         answer: `<ul>
-<li><strong>Yüksek Başlangıç Yatırımı:</strong> VTYS yazılımı lisans bedelleri (Oracle, SQL Server gibi ticari sistemler) önemli maliyet oluşturur.</li>
-<li><strong>Donanım Maliyeti:</strong> VTYS'nin verimli çalışması için güçlü sunucu donanımı, yeterli bellek ve hızlı depolama birimleri gereklidir.</li>
-<li><strong>Dönüştürme Maliyeti:</strong> Mevcut dosya tabanlı sistemden veritabanı yaklaşımına geçiş, veri taşıma ve sistem dönüştürme maliyetleri getirir.</li>
-<li><strong>Personel Eğitim Maliyeti:</strong> DBA, geliştiriciler ve son kullanıcılar için VTYS eğitimi gereklidir.</li>
-<li><strong>İşletme Maliyeti:</strong> Sürekli bakım, performans izleme, güncelleme ve yama uygulama maliyetleri.</li>
-<li><strong>Uzman Personel Maliyeti:</strong> Nitelikli DBA ve veritabanı geliştiricilerinin maaşları yüksektir.</li>
-<li><strong>Arıza Etkisi:</strong> Merkezi bir sistemde arıza tüm kullanıcıları etkiler; bu riski azaltmak için yüksek erişilebilirlik çözümleri ek maliyet getirir.</li>
+<li><strong>VTYS lisans maliyeti:</strong> Ticari VTYS yazılımları (Oracle, SQL Server) önemli maliyet oluşturur.</li>
+<li><strong>Donanım maliyeti:</strong> Güçlü sunucu, yeterli bellek ve hızlı depolama gerekir.</li>
+<li><strong>Dönüştürme maliyeti:</strong> Mevcut sistemden geçiş ve veri taşıma maliyeti.</li>
+<li><strong>Eğitim maliyeti:</strong> DBA, geliştiriciler ve kullanıcılar için VTYS eğitimi.</li>
+<li><strong>İşletme maliyeti:</strong> Sürekli bakım, güncelleme ve uzman personel maaşları.</li>
+<li><strong>Arıza etkisi:</strong> Merkezi arza tüm kullanıcıları etkiler; yüksek erişilebilirlik çözümleri ek maliyet getirir.</li>
 </ul>`
       },
       {
@@ -224,65 +181,51 @@ const solutions = [
 <li>Belirli bir dönemde yapılan kira sözleşmelerinin raporunu oluşturma</li>
 <li>Şube bazlı gelir raporları oluşturma</li>
 <li>Boş mülklerin listesini çıkarma</li>
-<li>En çok mülk gezisi yapan müşterileri belirleme</li>
+<li>Şehir bazlı mülk listeleme.</li>
+<li>Fiyat ve oda sayısına göre boş mülk arama.</li>
+<li>Müşteri bazlı gezi geçmişi raporlama.</li>
 <li>Aylık/yıllık kira geliri analizleri</li>
 </ul>`
       },
       {
         id: "q1_16",
         question: "DreamHome gibi şirketlerde VTYS kullanmanın en önemli üç avantajı ve üç dezavantajı nedir?",
-        answer: `<p><strong>Üç Önemli Avantaj:</strong></p>
-<ol>
-<li><strong>Veri Paylaşımı ve Tutarlılık:</strong> Tüm şubeler aynı veritabanına erişerek güncel ve tutarlı verileri kullanır. Bir mülk kiralandığında tüm şubeler anında bu değişikliği görür.</li>
-<li><strong>Gelişmiş Güvenlik:</strong> Farklı personel seviyelerine (müdür, ajan, sekreter) farklı erişim hakları tanımlanabilir. Hassas bilgiler (maaş, kişisel veriler) korunur.</li>
-<li><strong>Etkili Karar Destek:</strong> SQL sorguları ile anlık raporlar üretilebilir: boş mülk oranları, şube performansları, müşteri eğilimleri gibi analizler yönetim kararlarını destekler.</li>
-</ol>
-<p><strong>Üç Önemli Dezavantaj:</strong></p>
-<ol>
-<li><strong>Yüksek Başlangıç Maliyeti:</strong> VTYS lisansı, sunucu donanımı, kurulum ve personel eğitimi önemli bir yatırım gerektirir.</li>
-<li><strong>Karmaşıklık:</strong> VTYS'nin kurulumu, yapılandırması ve bakımı teknik uzmanlık gerektirir. Uzman DBA istihdam etmek ek maliyet getirir.</li>
-<li><strong>Tek Nokta Arızası:</strong> Merkezi veritabanında yaşanacak bir arıza tüm şubelerin çalışmasını durduracaktır. Yedekleme ve felaket kurtarma planları zorunludur.</li>
-</ol>`
+        answer: `<p><strong>Avantajlar:</strong> Veri tutarlılığı, güvenlik ve karar desteği. <strong>Dezavantajlar:</strong> Yüksek maliyet, karmaşıklık ve tek nokta arızası.</p>`
       },
       {
         id: "q1_17",
         question: "Veritabanı rollerinin (DA, DBA, Designer, Developer, End Users) birbirleriyle nasıl bir ilişki içinde olduğunu açıklayın.",
-        answer: `<p>Bu roller bir piramit şeklinde organize olur ve birbirleriyle sürekli etkileşim halindedir:</p>
+        answer: `<p>Roller piramit şeklinde organize olur:</p>
 <ul>
-<li><strong>Veri Yöneticisi (DA):</strong> En üst seviyede stratejik kararlar alır. Veri politikalarını belirler ve DBA'ya yön verir. Tüm diğer rollerin çalışma çerçevesini oluşturur.</li>
-<li><strong>Veritabanı Yöneticisi (DBA):</strong> DA'nın politikalarını uygular. Tasarımcılarla birlikte veritabanı yapısını oluşturur, geliştiricilere teknik destek sağlar, son kullanıcıların erişim haklarını yönetir.</li>
-<li><strong>Veritabanı Tasarımcısı:</strong> DA ve DBA ile işbirliği yaparak kavramsal, mantıksal ve fiziksel tasarımları oluşturur. Geliştiricilerin kullanacağı veritabanı şemasını hazırlar.</li>
-<li><strong>Uygulama Geliştiricisi:</strong> Tasarımcının oluşturduğu şemayı kullanarak son kullanıcılara yönelik uygulamalar geliştirir. DBA ile performans ve güvenlik konularında koordinasyon sağlar.</li>
-<li><strong>Son Kullanıcılar:</strong> Geliştiricilerin oluşturduğu uygulamalar aracılığıyla veritabanına erişir. Gereksinimleri tasarımcılara ve geliştiricilere iletilir.</li>
+<li><strong>DA:</strong> Stratejik veri politikalarını belirler, DBA'ya yön verir.</li>
+<li><strong>DBA:</strong> DA'nın politikalarını uygular, tasarımcılarla DB yapısını oluşturur, erişim haklarını yönetir.</li>
+<li><strong>Tasarımcı:</strong> Kavramsal/mantıksal/fiziksel tasarımları oluşturur.</li>
+<li><strong>Geliştirici:</strong> Tasarımcının şemasını kullanarak uygulamalar geliştirir.</li>
+<li><strong>Son Kullanıcılar:</strong> Uygulamalar aracılığıyla veritabanına erişir, gereksinimlerini iletir.</li>
 </ul>`
       },
       {
         id: "q1_18",
         question: "Veritabanı şeması kavramını açıklayınız ve veritabanındaki üç şema tipini tartışınız.",
-        answer: `<p><strong>Veritabanı Şeması:</strong> Veritabanının genel tasarımını tanımlayan yapıdır. Tabloları, sütunları, veri tiplerini, kısıtlamaları ve ilişkileri içerir. Şema, veritabanının "planı" veya "taslağı" olarak düşünülebilir.</p>
+        answer: `<p><strong>Veritabanı Şeması:</strong> Veritabanının genel tasarımını tanımlayan yapıdır (tablolar, sütunlar, veri tipleri, kısıtlamalar, ilişkiler).</p>
 <p><strong>ANSI-SPARC Üç Şema Mimarisi:</strong></p>
 <ol>
-<li><strong>Dış Şema (External Schema / View Level):</strong> Bireysel kullanıcıların veya kullanıcı gruplarının veritabanını gördüğü şekli tanımlar. Her kullanıcı grubu için farklı görünümler oluşturulabilir. Veri güvenliği ve basitlik sağlar.</li>
-<li><strong>Kavramsal Şema (Conceptual Schema):</strong> Tüm veritabanının mantıksal yapısını tanımlar. Varlıkları, ilişkileri, veri tiplerini ve kısıtlamaları içerir. Fiziksel depolama detaylarından bağımsızdır. Topluluk görünümünü temsil eder.</li>
-<li><strong>İç Şema (Internal Schema / Physical Level):</strong> Veritabanının fiziksel depolama yapısını tanımlar. Dosya organizasyonu, indeksleme yöntemleri, veri sıkıştırma ve depolama alanı tahsisini içerir.</li>
+<li><strong>Dış Şema (External):</strong> Kullanıcıların veritabanını gördüğü şekil. Her gruba farklı görünümler sunar.</li>
+<li><strong>Kavramsal Şema (Conceptual):</strong> Tüm veritabanının mantıksal yapısı. Varlıklar, ilişkiler, kısıtlamalar. Fiziksel detaylardan bağımsız.</li>
+<li><strong>İç Şema (Internal):</strong> Fiziksel depolama yapısı: dosya organizasyonu, indeksleme, sıkıştırma.</li>
 </ol>
-<p>Bu üç katmanlı mimari, <strong>veri bağımsızlığını</strong> sağlar: bir katmandaki değişiklik diğer katmanları etkilemez.</p>`
+<p>Bu üç katmanlı mimari <strong>veri bağımsızlığını</strong> sağlar.</p>`
       },
       {
         id: "q1_19",
         question: "Veri alt dilleri nelerdir? Neden önemlidir?",
-        answer: `<p><strong>Veri Alt Dilleri (Data Sublanguages):</strong></p>
-<ol>
-<li><strong>DDL (Data Definition Language - Veri Tanımlama Dili):</strong> Veritabanı yapısını tanımlamak için kullanılır.
-<br>Komutlar: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></li>
-<li><strong>DML (Data Manipulation Language - Veri İşleme Dili):</strong> Verileri sorgulamak ve değiştirmek için kullanılır.
-<br>Komutlar: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></li>
-<li><strong>DCL (Data Control Language - Veri Kontrol Dili):</strong> Erişim haklarını yönetmek için kullanılır.
-<br>Komutlar: <code>GRANT</code>, <code>REVOKE</code></li>
-<li><strong>TCL (Transaction Control Language - İşlem Kontrol Dili):</strong> İşlemleri yönetmek için kullanılır.
-<br>Komutlar: <code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></li>
+        answer: `<ol>
+<li><strong>DDL (Veri Tanımlama):</strong> Yapı tanımlama. CREATE, ALTER, DROP, TRUNCATE</li>
+<li><strong>DML (Veri İşleme):</strong> Veri sorgulama/değiştirme. SELECT, INSERT, UPDATE, DELETE</li>
+<li><strong>DCL (Veri Kontrol):</strong> Erişim hakları yönetimi. GRANT, REVOKE</li>
+<li><strong>TCL (İşlem Kontrol):</strong> İşlem yönetimi. COMMIT, ROLLBACK, SAVEPOINT</li>
 </ol>
-<p><strong>Önemi:</strong> Veri alt dilleri, veritabanı ile etkileşimin standartlaştırılmış ve yapılandırılmış bir şekilde yapılmasını sağlar. SQL bu alt dillerin tümünü tek bir dilde birleştirir, bu da öğrenmeyi ve kullanmayı kolaylaştırır.</p>`
+<p><strong>Önemi:</strong> SQL bu alt dillerin tümünü tek dilde birleştirerek standart ve kolay etkileşim sağlar.</p>`
       },
       {
         id: "q1_20",
@@ -305,100 +248,41 @@ const solutions = [
       {
         id: "q1_21",
         question: "Kavramsal modellemenin işlevini ve önemini tartışınız.",
-        answer: `<p><strong>Kavramsal Modelleme:</strong> Veritabanı tasarım sürecinin ilk ve en kritik aşamasıdır. Gerçek dünyadaki varlıkları, ilişkileri ve kısıtlamaları soyut bir model olarak temsil eder.</p>
-<p><strong>İşlevi:</strong></p>
-<ul>
-<li>İş gereksinimlerini resmi bir modele dönüştürür</li>
-<li>Kullanıcılar ve geliştiriciler arasında ortak bir iletişim aracı oluşturur</li>
-<li>Veritabanının mantıksal tasarımına temel oluşturur</li>
-<li>Herhangi bir VTYS'den bağımsız, soyut bir tasarım sağlar</li>
-</ul>
-<p><strong>Önemi:</strong></p>
-<ul>
-<li>Erken aşamada hataları ve eksiklikleri tespit etmeye yardımcı olur</li>
-<li>Kullanıcıların gereksinimlerini doğrulamak için görsel bir araç sağlar (ER diyagramları)</li>
-<li>Farklı VTYS platformlarına taşınabilir bir tasarım sunar</li>
-<li>Proje maliyetini azaltır (tasarım aşamasında hata düzeltmek, uygulama aşamasından çok daha ucuzdur)</li>
-<li>Belgeleme ve bakım süreçlerini kolaylaştırır</li>
-</ul>`
+        answer: `<p><strong>Kavramsal Modelleme:</strong> Veritabanı tasarımının ilk aşamasıdır. Gerçek dünyadaki varlıkları, ilişkileri ve kısıtlamaları soyut bir model olarak temsil eder.</p>
+<p><strong>İşlevi:</strong> İş gereksinimlerini modele dönüştürür, kullanıcı-geliştirici arasında iletişim aracı oluşturur, mantıksal tasarıma temel sağlar, VTYS'den bağımsız tasarım sunar.</p>
+<p><strong>Önemi:</strong> Erken aşamada hataları tespit eder, ER diyagramları ile görsel doğrulama sağlar, farklı platformlara taşınabilir, proje maliyetini azaltır.</p>`
       },
       {
         id: "q1_22",
         question: "Çok kullanıcılı bir veritabanı yönetim sistemi kullanmasını beklediğiniz tesis türlerini açıklayınız.",
         answer: `<ul>
-<li><strong>Bankalar ve Finans Kuruluşları:</strong> Binlerce şubede eşzamanlı işlem, ATM ağı, online bankacılık</li>
-<li><strong>Havayolu Şirketleri:</strong> Uçuş rezervasyonları, koltuk yönetimi, bilet satışı (birçok acente aynı anda erişir)</li>
-<li><strong>Hastaneler ve Sağlık Kuruluşları:</strong> Hasta kayıtları, randevu sistemi, laboratuvar sonuçları, eczane</li>
-<li><strong>Üniversiteler:</strong> Öğrenci kayıtları, ders programları, not sistemi, kütüphane</li>
-<li><strong>E-ticaret Şirketleri:</strong> Ürün kataloğu, sipariş yönetimi, müşteri hesapları, stok takibi</li>
-<li><strong>Devlet Kurumları:</strong> Nüfus kayıtları, vergi sistemi, sosyal güvenlik, tapu ve kadastro</li>
-<li><strong>Telekomünikasyon Şirketleri:</strong> Abone bilgileri, faturalama, çağrı kayıtları</li>
-<li><strong>Süpermarket Zincirleri:</strong> Stok yönetimi, satış noktası (POS) sistemleri, müşteri sadakat programları</li>
+<li><strong>Bankalar:</strong> Eşzamanlı işlemler, ATM ağı, online bankacılık</li>
+<li><strong>Havayolları:</strong> Uçuş rezervasyonları, koltuk yönetimi</li>
+<li><strong>Hastaneler:</strong> Hasta kayıtları, randevu sistemi</li>
+<li><strong>Üniversiteler:</strong> Öğrenci kayıtları, not sistemi</li>
+<li><strong>E-ticaret:</strong> Sipariş yönetimi, stok takibi</li>
 </ul>`
       },
       {
         id: "q1_23",
         question: "Sistem kataloğunun işlevini ve önemini açıklayınız.",
-        answer: `<p><strong>Sistem Kataloğu (Data Dictionary / Meta-data):</strong> Veritabanı hakkındaki verileri (meta-veriler) saklayan özel bir veritabanı bileşenidir.</p>
-<p><strong>İçerdiği Bilgiler:</strong></p>
-<ul>
-<li>Tablo isimleri, sütun isimleri ve veri tipleri</li>
-<li>Birincil anahtarlar, yabancı anahtarlar ve kısıtlamalar</li>
-<li>İndeksler ve erişim yolları</li>
-<li>Görünüm tanımları</li>
-<li>Kullanıcı hesapları ve erişim hakları</li>
-<li>İstatistiksel bilgiler (tablo boyutları, satır sayıları)</li>
-</ul>
-<p><strong>Önemi:</strong></p>
-<ul>
-<li>VTYS, sorgu optimizasyonu için katalog bilgilerini kullanır</li>
-<li>Veri bütünlüğü kurallarını uygulamak için referans noktası sağlar</li>
-<li>Güvenlik kontrollerinde yetkilendirme bilgilerine başvurulur</li>
-<li>Veritabanı belgelenmesini otomatikleştirir</li>
-<li>Veritabanı yöneticilerinin sistemi izlemesine yardımcı olur</li>
-</ul>`
+        answer: `<p><strong>Sistem Kataloğu (Data Dictionary):</strong> Veritabanı hakkındaki meta-verileri saklayan özel bir bileşendir. Tablo/sütun isimleri, veri tipleri, PK/FK, indeksler, görünümler, kullanıcı hakları ve istatistikleri içerir.</p>
+<p><strong>Önemi:</strong> Sorgu optimizasyonu, bütünlük kurallarının uygulanması, güvenlik kontrolleri, veritabanı belgelenmesi ve sistem izleme için kullanılır.</p>`
       },
       {
         id: "q1_24",
         question: "\"Veritabanı bütünlüğü\" terimini tanımlayınız. Veritabanı bütünlüğünün veritabanı güvenliğinden farkı nedir?",
-        answer: `<p><strong>Veritabanı Bütünlüğü (Database Integrity):</strong> Veritabanındaki verilerin doğru, tutarlı ve geçerli olmasını sağlayan kısıtlamalar ve kurallar bütünüdür. Verilerin iş kurallarına uygunluğunu garanti eder.</p>
-<table>
-<thead><tr><th>Özellik</th><th>Bütünlük (Integrity)</th><th>Güvenlik (Security)</th></tr></thead>
-<tbody>
-<tr><td>Amaç</td><td>Verilerin doğru ve tutarlı olması</td><td>Yetkisiz erişimin engellenmesi</td></tr>
-<tr><td>Odak</td><td>Veri kalitesi ve geçerlilik</td><td>Veri gizliliği ve erişim kontrolü</td></tr>
-<tr><td>Tehdit</td><td>Hatalı veri girişi, tutarsızlık</td><td>Yetkisiz kullanıcılar, hackerlar</td></tr>
-<tr><td>Araçlar</td><td>CHECK, NOT NULL, UNIQUE, FK kısıtlamaları</td><td>GRANT, REVOKE, şifreleme, kimlik doğrulama</td></tr>
-<tr><td>Örnek</td><td>Yaş değeri negatif olamaz</td><td>Maaş bilgisini sadece İK görebilir</td></tr>
-</tbody>
-</table>`
+        answer: `<p><strong>Bütünlük:</strong> Verilerin doğru, tutarlı ve geçerli olmasını sağlayan kısıtlamalar. Araçları: CHECK, NOT NULL, UNIQUE, FK.</p>
+<p><strong>Güvenlik:</strong> Yetkisiz erişimin engellenmesi. Araçları: GRANT, REVOKE, şifreleme.</p>
+<p><strong>Fark:</strong> Bütünlük veri kalitesine, güvenlik ise erişim kontrole odaklanır. Bütünlük örneği: yaş negatif olamaz. Güvenlik örneği: maaş bilgisini sadece İK görebilir.</p>`
       },
       {
         id: "q1_25",
         question: "Hangi koşullar altında hangi veri modeli seçilmelidir? (İlişkisel, Ağ, Hiyerarşik)",
         answer: `<ul>
-<li><strong>İlişkisel Model:</strong>
-<ul>
-<li>Veriler arası karmaşık ilişkiler varsa</li>
-<li>Esnek sorgulama gerekiyorsa (ad hoc sorgular)</li>
-<li>Veri bağımsızlığı önemliyse</li>
-<li>Genel amaçlı iş uygulamaları için</li>
-<li><em>Günümüzde en yaygın tercih budur</em></li>
-</ul></li>
-<li><strong>Hiyerarşik Model:</strong>
-<ul>
-<li>Veriler doğal olarak ağaç yapısında organize oluyorsa (örn: organizasyon şeması)</li>
-<li>Erişim yolları önceden biliniyorsa</li>
-<li>Yüksek performanslı okuma işlemleri gerekiyorsa</li>
-<li>Legacy (eski) sistemlerle uyumluluk gerekiyorsa</li>
-</ul></li>
-<li><strong>Ağ Modeli:</strong>
-<ul>
-<li>Veriler arasında çoka-çok ilişkiler yaygınsa</li>
-<li>Hiyerarşik modelin kısıtlamaları yetersiz kalıyorsa</li>
-<li>Belirli erişim kalıpları üzerinde yüksek performans gerekiyorsa</li>
-<li>Karmaşık navigasyonel erişim kabul edilebilir ise</li>
-</ul></li>
+<li><strong>İlişkisel Model:</strong> Karmaşık ilişkiler, esnek sorgulama (ad hoc), veri bağımsızlığı gerektiğinde. Günümüzde en yaygın tercih.</li>
+<li><strong>Hiyerarşik Model:</strong> Veriler doğal ağaç yapısında ise, erişim yolları önceden biliniyorsa, eski sistemlerle uyumluluk gerekiyorsa.</li>
+<li><strong>Ağ Modeli:</strong> Çoka-çok ilişkiler yaygınsa, hiyerarşik model yetersiz kalıyorsa.</li>
 </ul>`
       },
       {
@@ -451,15 +335,9 @@ const solutions = [
       {
         id: "q1_29",
         question: "Veri ambarı nedir?",
-        answer: `<p><strong>Veri Ambarı (Data Warehouse):</strong> Bir kuruluşun farklı operasyonel sistemlerinden toplanan, temizlenen ve dönüştürülen verilerin analiz ve raporlama amacıyla saklandığı merkezi bir veri deposudur.</p>
-<p><strong>Temel Özellikleri:</strong></p>
-<ul>
-<li><strong>Konu Yönelimli (Subject-Oriented):</strong> Satış, müşteri, ürün gibi belirli konular etrafında organize edilir</li>
-<li><strong>Bütünleşik (Integrated):</strong> Farklı kaynaklardan gelen veriler tutarlı bir formata dönüştürülür</li>
-<li><strong>Zamana Bağlı (Time-Variant):</strong> Geçmiş verileri saklar, zaman serisi analizlerine olanak tanır</li>
-<li><strong>Değişmez (Non-Volatile):</strong> Veriler yüklendikten sonra değiştirilmez, sadece okunur</li>
-</ul>
-<p><strong>Kullanım Alanları:</strong> İş zekası (BI), OLAP analizleri, veri madenciliği, karar destek sistemleri, trend analizleri.</p>`
+        answer: `<p><strong>Veri Ambarı (Data Warehouse):</strong> Farklı operasyonel sistemlerden toplanan verilerin analiz ve raporlama amacıyla saklandığı merkezi depodur.</p>
+<p><strong>Özellikleri:</strong> Konu yönelimli, bütünleşik, zamana bağlı, değişmez (read-only).</p>
+<p><strong>Kullanım:</strong> İş zekası (BI), OLAP, veri madenciliği, karar destek sistemleri.</p>`
       },
       {
         id: "q1_30",
@@ -490,81 +368,44 @@ const solutions = [
       {
         id: "q1_32",
         question: "Bulut bilişim nedir?",
-        answer: `<p><strong>Bulut Bilişim (Cloud Computing):</strong> Bilgi işlem kaynaklarının (sunucular, depolama, veritabanları, ağ, yazılım, analiz) internet ("bulut") üzerinden talep üzerine sunulduğu bir model dir. Kullanıcılar yerel donanım ve yazılım satın almak yerine, bu kaynakları bir hizmet olarak kiralar.</p>
-<p><strong>Temel Faydaları:</strong></p>
-<ul>
-<li>Düşük başlangıç maliyeti (CapEx yerine OpEx)</li>
-<li>Elastik ölçekleme (talebe göre kaynak artırma/azaltma)</li>
-<li>Her yerden erişim</li>
-<li>Otomatik güncelleme ve bakım</li>
-<li>Yüksek erişilebilirlik ve felaket kurtarma</li>
-</ul>
-<p><strong>Örnekler:</strong> Amazon Web Services (AWS), Microsoft Azure, Google Cloud Platform (GCP)</p>`
+        answer: `<p><strong>Bulut Bilişim:</strong> Bilgi işlem kaynaklarının (sunucular, depolama, veritabanları, yazılım) internet üzerinden talep üzerine sunulduğu modeldir. Kullanıcılar yerel donanım yerine kaynakları hizmet olarak kiralar.</p>
+<p><strong>Faydaları:</strong> Düşük maliyet, elastik ölçekleme, her yerden erişim, otomatik bakım. Örnekler: AWS, Azure, GCP.</p>`
       },
       {
         id: "q1_33",
         question: "Bulut bilişimin beş temel özelliğini açıklayınız.",
         answer: `<ol>
-<li><strong>Talep Üzerine Self-Servis (On-Demand Self-Service):</strong> Kullanıcılar, servis sağlayıcısıyla insan etkileşimine gerek kalmadan, ihtiyaç duydukları kaynakları (sunucu, depolama) otomatik olarak temin edebilir.</li>
-<li><strong>Geniş Ağ Erişimi (Broad Network Access):</strong> Kaynaklar ağ üzerinden erişilebilirdir ve standart mekanizmalar aracılığıyla farklı cihazlardan (telefon, tablet, dizüstü bilgisayar) kullanılabilir.</li>
-<li><strong>Kaynak Havuzlama (Resource Pooling):</strong> Sağlayıcının kaynakları, çok kiracılı (multi-tenant) bir model kullanılarak birden fazla müşteriye hizmet verecek şekilde havuzlanır. Kaynaklar dinamik olarak atanır.</li>
-<li><strong>Hızlı Esneklik (Rapid Elasticity):</strong> Kaynaklar elastik olarak temin edilip serbest bırakılabilir, bazı durumlarda otomatik olarak ölçeklendirilebilir. Kullanıcı için kaynaklar sınırsız görünür.</li>
-<li><strong>Ölçülen Hizmet (Measured Service):</strong> Bulut sistemleri, hizmet türüne uygun ölçüm yaparak kaynak kullanımını otomatik olarak kontrol eder ve optimize eder. Kullanım izlenebilir, raporlanabilir ve faturalandırılabilir.</li>
+<li><strong>Talep Üzerine Self-Servis:</strong> Kullanıcı insan etkileşimi olmadan kaynak temin eder.</li>
+<li><strong>Geniş Ağ Erişimi:</strong> Farklı cihazlardan internet üzerinden erişim.</li>
+<li><strong>Kaynak Havuzlama:</strong> Multi-tenant model ile kaynaklar dinamik paylaşılır.</li>
+<li><strong>Hızlı Esneklik:</strong> Kaynaklar talebe göre otomatik ölçeklenir.</li>
+<li><strong>Ölçülen Hizmet:</strong> Kullanım izlenip faturalandırılır.</li>
 </ol>`
       },
       {
         id: "q1_34",
         question: "Bulut bilişimin üç temel servis modelini açıklayınız.",
         answer: `<ol>
-<li><strong>IaaS (Infrastructure as a Service - Hizmet Olarak Altyapı):</strong>
-<ul>
-<li>Sanal sunucular, depolama, ağ gibi temel altyapı kaynakları sağlanır</li>
-<li>Kullanıcı işletim sistemi, uygulama ve verileri yönetir</li>
-<li>Örnekler: AWS EC2, Azure Virtual Machines, Google Compute Engine</li>
-</ul></li>
-<li><strong>PaaS (Platform as a Service - Hizmet Olarak Platform):</strong>
-<ul>
-<li>Uygulama geliştirme ve dağıtım platformu sağlanır</li>
-<li>Altyapı yönetimi sağlayıcıya aittir, kullanıcı sadece uygulama geliştirir</li>
-<li>Örnekler: Google App Engine, Heroku, Azure App Service</li>
-</ul></li>
-<li><strong>SaaS (Software as a Service - Hizmet Olarak Yazılım):</strong>
-<ul>
-<li>Hazır yazılım uygulamaları internet üzerinden sunulur</li>
-<li>Kullanıcı kurulum ve bakım yapmaz, sadece kullanır</li>
-<li>Örnekler: Google Workspace, Microsoft 365, Salesforce, Dropbox</li>
-</ul></li>
+<li><strong>IaaS (Altyapı):</strong> Sanal sunucu, depolama, ağ sağlanır. Kullanıcı OS ve uygulamayı yönetir. Örn: AWS EC2.</li>
+<li><strong>PaaS (Platform):</strong> Uygulama geliştirme platformu sağlanır. Altyapı sağlayıcıya ait. Örn: Heroku, Google App Engine.</li>
+<li><strong>SaaS (Yazılım):</strong> Hazır yazılım internet üzerinden sunulur. Örn: Google Workspace, Microsoft 365.</li>
 </ol>`
       },
       {
         id: "q1_35",
         question: "Bulut için dört ana dağıtım modelini karşılaştırınız ve kıyaslayınız.",
-        answer: `<table>
-<thead><tr><th>Özellik</th><th>Genel (Public)</th><th>Özel (Private)</th><th>Topluluk (Community)</th><th>Hibrit (Hybrid)</th></tr></thead>
-<tbody>
-<tr><td>Sahiplik</td><td>Bulut sağlayıcısı</td><td>Tek kuruluş</td><td>Kuruluş grubu</td><td>Karışık</td></tr>
-<tr><td>Erişim</td><td>Herkese açık</td><td>Tek kuruluş</td><td>Ortak ilgi grubuna</td><td>Kontrollü</td></tr>
-<tr><td>Maliyet</td><td>Düşük (paylaşımlı)</td><td>Yüksek</td><td>Orta (paylaşımlı)</td><td>Orta-Yüksek</td></tr>
-<tr><td>Güvenlik</td><td>Standart</td><td>En yüksek</td><td>Yüksek</td><td>Esnek</td></tr>
-<tr><td>Özelleştirme</td><td>Sınırlı</td><td>Tam</td><td>Orta</td><td>Yüksek</td></tr>
-<tr><td>Ölçeklenebilirlik</td><td>Çok yüksek</td><td>Sınırlı</td><td>Orta</td><td>Yüksek</td></tr>
-<tr><td>Örnek</td><td>AWS, Azure</td><td>Şirket içi bulut</td><td>Devlet kurumları bulutu</td><td>AWS + Özel DC</td></tr>
-</tbody>
-</table>`
+        answer: `<ul>
+<li><strong>Genel (Public):</strong> Bulut sağlayıcısına ait, herkese açık, düşük maliyetli, çok yüksek ölçeklenebilirlik. Örn: AWS, Azure.</li>
+<li><strong>Özel (Private):</strong> Tek kuruluşa ait, en yüksek güvenlik, tam özelleştirme, yüksek maliyet.</li>
+<li><strong>Topluluk (Community):</strong> Ortak ilgi grubunun paylaştığı, orta maliyet ve güvenlik.</li>
+<li><strong>Hibrit (Hybrid):</strong> Genel ve özel bulutun birleşimi, esnek güvenlik ve yüksek ölçeklenebilirlik.</li>
+</ul>`
       },
       {
         id: "q1_36",
         question: "Hizmet olarak veri ile hizmet olarak veritabanı arasındaki fark nedir?",
-        answer: `<table>
-<thead><tr><th>Özellik</th><th>DaaS (Data as a Service)</th><th>DBaaS (Database as a Service)</th></tr></thead>
-<tbody>
-<tr><td>Tanım</td><td>Verilerin internet üzerinden hizmet olarak sunulması</td><td>Veritabanı yazılımının bulut üzerinden hizmet olarak sunulması</td></tr>
-<tr><td>Odak</td><td>Verinin kendisi (içerik)</td><td>Veritabanı platformu (araç)</td></tr>
-<tr><td>Kullanıcı Yönetimi</td><td>Kullanıcı veriyi tüketir, yönetmez</td><td>Kullanıcı kendi verilerini yönetir ama altyapıyı yönetmez</td></tr>
-<tr><td>Örnek</td><td>Hava durumu API'leri, finansal veri servisleri</td><td>Amazon RDS, Azure SQL Database, Google Cloud SQL</td></tr>
-<tr><td>Bakım</td><td>Sağlayıcı veriyi günceller</td><td>Sağlayıcı altyapıyı yönetir, kullanıcı DB'yi yönetir</td></tr>
-</tbody>
-</table>`
+        answer: `<p><strong>DaaS (Data as a Service):</strong> Verilerin internet üzerinden sunulması. Kullanıcı veriyi tüketir. Örn: hava durumu API'leri.</p>
+<p><strong>DBaaS (Database as a Service):</strong> Veritabanı platformunun bulut üzerinden sunulması. Kullanıcı kendi verilerini yönetir. Örn: Amazon RDS, Azure SQL Database.</p>`
       }
     ]
   },
@@ -579,11 +420,11 @@ const solutions = [
         id: "q3_1",
         question: "İlişkisel veri modeli bağlamında şu kavramları tartışınız: İlişki, Öznitelik, Etki Alanı, Kayıt Düzeni, Kardinalite",
         answer: `<ul>
-<li><strong>İlişki (Relation):</strong> Matematiksel olarak bir tablo yapısıdır. Satırlar (tuple) ve sütunlardan (attribute) oluşur. Her ilişki benzersiz bir isme sahiptir ve aynı yapıdaki kayıtları içerir.</li>
-<li><strong>Öznitelik (Attribute):</strong> Bir ilişkideki (tablodaki) adlandırılmış sütundur. Her öznitelik, bir varlığın belirli bir özelliğini temsil eder. Örneğin: staffNo, fName, salary.</li>
-<li><strong>Etki Alanı (Domain):</strong> Bir özniteliğin alabileceği geçerli değerler kümesidir. Örneğin, cinsiyet etki alanı {'M', 'F'} olabilir. Veri bütünlüğünü sağlamak için kullanılır.</li>
-<li><strong>Kayıt Düzeni (Tuple):</strong> Bir ilişkideki tek bir satırdır. Her tuple, ilişkideki tüm öznitelikler için değer içerir. Gerçek dünyada bir varlık örneğini temsil eder.</li>
-<li><strong>Kardinalite (Cardinality):</strong> Bir ilişkideki satır (tuple) sayısıdır. Kardinalite zamanla değişir (veri eklendikçe/silindikçe). Derece (degree) ise sütun sayısıdır.</li>
+<li><strong>İlişki (Relation):</strong> Satır ve sütunlardan oluşan tablo yapısı.</li>
+<li><strong>Öznitelik (Attribute):</strong> Tablodaki adlandırılmış sütun (örn: staffNo, salary).</li>
+<li><strong>Etki Alanı (Domain):</strong> Bir özniteliğin alabileceği geçerli değerler kümesi (örn: cinsiyet = {M, F}).</li>
+<li><strong>Kayıt Düzeni (Tuple):</strong> Tablodaki tek bir satır.</li>
+<li><strong>Kardinalite:</strong> Tablodaki satır sayısı. Zamanla değişir.</li>
 </ul>`
       },
       {
